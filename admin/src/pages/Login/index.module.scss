@@ -1,0 +1,43 @@
+.loginContainer {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+  .loginCard {
+    width: 400px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+
+    .loginHeader {
+      text-align: center;
+      margin-bottom: 32px;
+
+      h1 {
+        font-size: 28px;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 8px;
+      }
+
+      p {
+        font-size: 14px;
+        color: #666;
+        margin: 0;
+      }
+    }
+
+    .loginTip {
+      text-align: center;
+      margin-top: 16px;
+
+      p {
+        font-size: 12px;
+        color: #999;
+        margin: 0;
+      }
+    }
+  }
+}
+

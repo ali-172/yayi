@@ -1,0 +1,61 @@
+<view class="page-container">
+  <view class="nav-bar" style="background:transparent; padding-top: {{navBarHeight - 44}}px;">
+    <button class="nav-bar-back" bindtap="goBack" style="border-color:rgba(255,255,255,0.3);color:#fff;background:transparent;margin:0;padding:0;">
+      <view class="icon" style="width:18px;height:18px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m15 18-6-6 6-6%22/%3E%3C/svg%3E');background-color:currentColor"></view>
+    </button>
+    <view class="nav-bar-title" style="color:#fff;">分享码</view>
+    <view class="nav-bar-right"></view>
+  </view>
+
+  <view class="share-top" style="padding-top: {{navBarHeight + 20}}px; padding-bottom: 44px;">
+    <view class="share-top-tag">合伙人计划</view>
+    <view class="share-top-title">邀请好友</view>
+    <view class="share-top-sub">赚取积分奖励</view>
+    <view class="share-top-desc">分享专属二维码，获取高额积分奖励</view>
+  </view>
+
+  <view class="share-card">
+    <view class="share-card-label">官方邀请函</view>
+    <view class="share-qr">
+      <image wx:if="{{qrCode}}" src="{{qrCode}}" mode="aspectFit" style="width:160px;height:160px;"></image>
+      <view wx:else class="icon" style="width:60px;height:60px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect width=%225%22 height=%225%22 x=%223%22 y=%223%22 rx=%221%22/%3E%3Crect width=%225%22 height=%225%22 x=%2216%22 y=%223%22 rx=%221%22/%3E%3Crect width=%225%22 height=%225%22 x=%223%22 y=%2216%22 rx=%221%22/%3E%3Cpath d=%22M21 16h-3a2 2 0 0 0-2 2v3%22/%3E%3Cpath d=%22M21 21v.01%22/%3E%3Cpath d=%22M12 7v3a2 2 0 0 1-2 2H7%22/%3E%3Cpath d=%22M3 12h.01%22/%3E%3Cpath d=%22M12 3h.01%22/%3E%3Cpath d=%22M12 16v.01%22/%3E%3Cpath d=%22M16 12h1%22/%3E%3Cpath d=%22M21 12v.01%22/%3E%3Cpath d=%22M12 21v-1%22/%3E%3C/svg%3E');background-color:currentColor"></view>
+    </view>
+    <view class="share-hint">长按保存图片分享</view>
+    <view class="share-divider"></view>
+    <view class="share-stats">
+      <view class="share-stat">
+        <view class="share-stat-num">{{shareRatio}}</view>
+        <view class="share-stat-label">返积分比例</view>
+      </view>
+      <view class="share-stat">
+        <view class="share-stat-num">{{levelName}}</view>
+        <view class="share-stat-label">权益等级</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="share-rules">
+    <view class="share-rules-t">积分规则</view>
+    <view class="share-rule">
+      <view class="share-rule-num">1</view>
+      <view class="share-rule-text">
+        <view class="share-rule-title">好友扫码预约</view>
+        <view class="share-rule-desc">好友扫描二维码进行预约下单</view>
+      </view>
+    </view>
+    <view class="share-rule">
+      <view class="share-rule-num">2</view>
+      <view class="share-rule-text">
+        <view class="share-rule-title">服务核销获积分</view>
+        <view class="share-rule-desc">服务核销后获得订单金额20%的积分奖励</view>
+      </view>
+    </view>
+    <view class="share-rule">
+      <view class="share-rule-num">3</view>
+      <view class="share-rule-text">
+        <view class="share-rule-title">升级会员权益</view>
+        <view class="share-rule-desc">累计积分提升会员等级，享受商品折扣特权</view>
+      </view>
+    </view>
+  </view>
+</view>

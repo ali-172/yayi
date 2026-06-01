@@ -1,0 +1,61 @@
+openapi: 3.0.0
+info:
+  title: 可预约时间查询
+  version: 2.0.0
+  description: 获取指定条件下的可预约时间段
+servers:
+  - url: https://6sr8wc135175.vicp.fun
+paths:
+  /api/coze/available-slots:
+    get:
+      operationId: getAvailableSlots
+      summary: 获取可预约时间
+      description: |
+        获取指定条件下的可预约时间段。
+        调用时机：预约流程中，用户已确定服务、医生、日期后。
+      parameters:
+        - name: service_name
+          in: query
+          description: 服务名称
+          required: true
+          schema:
+            type: string
+        - name: doctor_name
+          in: query
+          description: 医生名称
+          required: true
+          schema:
+            type: string
+        - name: date
+          in: query
+          description: 预约日期，格式YYYY-MM-DD
+          required: true
+          schema:
+            type: string
+        - name: store_name
+          in: query
+          description: 门店名称
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 成功返回可预约时间列表
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    properties:
+                      available_slots:
+                        type: array
+                        items:
+                          type: string
+                      has_available:
+                        type: boolean
+                      message:
+                        type: string

@@ -1,0 +1,78 @@
+<view class="page-container" style="padding-top: {{navBarHeight}}px; padding-bottom: 60px;">
+  <view class="nav-bar" style="padding-top: {{navBarHeight - 44}}px;">
+    <view style="width:36px"></view>
+    <view class="nav-bar-title">健康档案</view>
+    <view class="nav-bar-right">
+      <button class="nav-bar-btn" bindtap="showQR" style="margin:0;padding:0;">
+        <view class="icon" style="width:18px;height:18px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect width=%225%22 height=%225%22 x=%223%22 y=%223%22 rx=%221%22/%3E%3Crect width=%225%22 height=%225%22 x=%2216%22 y=%223%22 rx=%221%22/%3E%3Crect width=%225%22 height=%225%22 x=%223%22 y=%2216%22 rx=%221%22/%3E%3Cpath d=%22M21 16h-3a2 2 0 0 0-2 2v3%22/%3E%3Cpath d=%22M21 21v.01%22/%3E%3Cpath d=%22M12 7v3a2 2 0 0 1-2 2H7%22/%3E%3Cpath d=%22M3 12h.01%22/%3E%3Cpath d=%22M12 3h.01%22/%3E%3Cpath d=%22M12 16v.01%22/%3E%3Cpath d=%22M16 12h1%22/%3E%3Cpath d=%22M21 12v.01%22/%3E%3Cpath d=%22M12 21v-1%22/%3E%3C/svg%3E');background-color:currentColor"></view>
+      </button>
+    </view>
+  </view>
+
+  <view class="health-card">
+    <view class="hc-row">
+      <view class="hc-avatar">
+        <view class="icon" style="width:24px;height:24px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%228%22 r=%225%22/%3E%3Cpath d=%22M20 21a8 8 0 0 0-16 0%22/%3E%3C/svg%3E');background-color:#ffffff"></view>
+      </view>
+      <view>
+        <view class="hc-name">{{profile.customer_name || '用户'}}</view>
+        <view class="hc-tag">{{memberInfo.member_level || 'normal'}}会员</view>
+      </view>
+    </view>
+    <view class="hc-info">
+      <text>{{profile.customer_phone || '未登记手机号'}}</text>
+      <text>{{profile.profile_number || '--'}}</text>
+    </view>
+  </view>
+
+  <view class="health-dash">
+    <view class="health-score">
+      <view class="health-score-num">{{score}}</view>
+      <view class="health-score-label">健康分</view>
+    </view>
+    <view class="health-detail">
+      <view class="health-detail-t">{{reports.length ? '请按时复查' : '暂无异常报告'}}</view>
+      <view class="health-detail-desc">{{reports.length ? '已有历史检查记录，建议按检查周期复查。' : '当前还没有可展示的检查报告记录。'}}</view>
+      <view class="health-tags">
+        <view class="tag tag-green">无蛀牙风险</view>
+        <view class="tag tag-green">牙周良好</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="timeline">
+    <view class="timeline-head">
+      <view class="timeline-t">诊疗足迹</view>
+      <view class="timeline-count">共 {{reports.length}} 条记录</view>
+    </view>
+    
+    <view wx:if="{{!reports.length}}" class="tl-item">
+      <view class="tl-date">--</view>
+      <view class="tl-card">
+        <view class="tl-card-chief">暂无检查报告</view>
+        <view class="tl-card-clinic">完成检查后可在此查看历史报告</view>
+      </view>
+    </view>
+
+    <view wx:for="{{reports}}" wx:key="id" class="tl-item">
+      <view class="tl-date">{{item.examination_date}}</view>
+      <view class="tl-card">
+        <view class="tl-card-top">
+          <view class="tag tag-blue">健康</view>
+          <view style="display:flex;align-items:center;gap:10px;">
+            <button class="tl-card-btn" data-id="{{item.id}}" bindtap="goReportImage" style="margin:0;padding:0;background:none;line-height:normal;">查看长图</button>
+            <button class="tl-card-btn" data-id="{{item.id}}" bindtap="goReportDetail" style="margin:0;padding:0;background:none;line-height:normal;">查看详情
+              <view class="icon" style="width:14px;height:14px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m9 18 6-6-6-6%22/%3E%3C/svg%3E');background-color:currentColor"></view>
+            </button>
+          </view>
+        </view>
+        <view class="tl-card-chief">{{item.chief_complaint || '口腔检查报告'}}</view>
+        <view class="tl-card-clinic">{{item.store ? item.store.name : '门店信息未提供'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view style="text-align:center;padding:20px;">
+    <button class="btn btn-out btn-sm" bindtap="toastMsg" style="display:inline-flex;">点击加载更早的记录</button>
+  </view>
+</view>

@@ -1,0 +1,50 @@
+openapi: 3.0.0
+info:
+  title: 取消预约
+  version: 2.0.0
+  description: 取消用户的预约
+paths:
+  /api/coze/appointments/cancel:
+    post:
+      operationId: cancelAppointment
+      summary: 取消预约
+      description: |
+        取消用户的预约。
+        前置依赖（必须按顺序完成）：
+        1. 调用预约记录查询，筛选 status=booked（待就诊）的预约
+        2. 从返回结果中获取 id 字段作为 appointment_id
+        3. 向用户确认要取消哪条预约
+        4. 获得用户明确确认后才能调用
+        注意：只能取消状态为"待就诊"的预约。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - user_id
+                - appointment_id
+              properties:
+                user_id:
+                  type: string
+                  description: 用户ID，从系统消息中获取
+                appointment_id:
+                  type: integer
+                  description: 预约ID，必须从预约记录查询的返回结果中获取
+                reason:
+                  type: string
+                  description: 取消原因（可选）
+      responses:
+        '200':
+          description: 取消结果
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                    description: 取消结果说明

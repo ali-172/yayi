@@ -1,0 +1,46 @@
+openapi: 3.0.0
+info:
+  title: 用户信息查询
+  version: 2.0.0
+  description: 获取当前用户的基本信息
+paths:
+  /api/coze/user-info:
+    get:
+      operationId: getUserInfo
+      summary: 获取用户信息
+      description: |
+        获取当前用户的基本信息。
+        调用时机：预约时需要判断用户是否已绑定手机号（决定是否需要询问手机号）。
+        前置依赖：需要有效的 user_id。
+      parameters:
+        - name: user_id
+          in: query
+          description: 用户ID，从系统消息中获取的用户标识
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 成功返回用户信息
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        description: 用户ID
+                      nickname:
+                        type: string
+                        description: 用户昵称
+                      phone:
+                        type: string
+                        description: 脱敏手机号，如 138****1234
+                      has_bindphone:
+                        type: boolean
+                        description: 是否已绑定手机号

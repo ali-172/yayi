@@ -1,0 +1,85 @@
+<view class="page-container" style="background: var(--bg);">
+  <view class="nav-bar" style="background:linear-gradient(135deg,#1a1a1a,#333); padding-top: {{navBarHeight - 44}}px;">
+    <button class="nav-bar-back" bindtap="goBack" style="border-color:rgba(255,255,255,0.2);color:#fff;background:transparent;margin:0;padding:0;">
+      <view class="icon" style="width:18px;height:18px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m15 18-6-6 6-6%22/%3E%3C/svg%3E');background-color:currentColor"></view>
+    </button>
+    <view class="nav-bar-title" style="color:#fff;">积分中心</view>
+    <view class="nav-bar-right"></view>
+  </view>
+
+  <view class="points-hero" style="padding-top: {{navBarHeight}}px;">
+    <swiper class="points-cards-scroll" previous-margin="30px" next-margin="30px" bindchange="cardChange" current="{{currentCardIdx}}">
+      <swiper-item>
+        <view class="points-level-card plc-green {{currentCardIdx === 0 ? 'plc-active' : ''}}">
+          <view class="plc-current">当前等级</view>
+          <view class="plc-name">{{memberInfo.member_level || 'normal'}}会员</view>
+          <view class="plc-desc">注册即享，基础积分权益</view>
+          <view class="plc-points">累计积分 <text style="font-size:22px;font-weight:700">{{memberInfo.total_earned || 0}}</text></view>
+          <view class="plc-bar"><view class="plc-bar-fill" style="width:{{memberInfo.next_level ? 60 : 100}}%"></view></view>
+          <view style="font-size:10px;opacity:0.6;margin-top:4px">距{{memberInfo.next_level || '最高等级'}}还需 {{memberInfo.points_to_next_level || 0}} 积分</view>
+        </view>
+      </swiper-item>
+      <swiper-item>
+        <view class="points-level-card plc-black {{currentCardIdx === 1 ? 'plc-active' : ''}}">
+          <view class="plc-lock"><view class="icon" style="width:16px;height:16px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect width=%2218%22 height=%2211%22 x=%223%22 y=%2211%22 rx=%222%22 ry=%222%22/%3E%3Cpath d=%22M7 11V7a5 5 0 0 1 10 0v4%22/%3E%3C/svg%3E');background-color:#ffffff"></view></view>
+          <view class="plc-name">VIP会员</view>
+          <view class="plc-desc">专属折扣，优先预约</view>
+          <view class="plc-points">需要 <text style="font-size:22px;font-weight:700">688</text> 积分</view>
+          <view class="plc-bar"><view class="plc-bar-fill" style="width:0%"></view></view>
+        </view>
+      </swiper-item>
+      <swiper-item>
+        <view class="points-level-card plc-purple {{currentCardIdx === 2 ? 'plc-active' : ''}}">
+          <view class="plc-lock"><view class="icon" style="width:16px;height:16px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect width=%2218%22 height=%2211%22 x=%223%22 y=%2211%22 rx=%222%22 ry=%222%22/%3E%3Cpath d=%22M7 11V7a5 5 0 0 1 10 0v4%22/%3E%3C/svg%3E');background-color:#ffffff"></view></view>
+          <view class="plc-name">白金会员</view>
+          <view class="plc-desc">更高折扣，专属生日礼</view>
+          <view class="plc-points">需要 <text style="font-size:22px;font-weight:700">5,000</text> 积分</view>
+          <view class="plc-bar"><view class="plc-bar-fill" style="width:0%"></view></view>
+        </view>
+      </swiper-item>
+      <swiper-item>
+        <view class="points-level-card plc-gold {{currentCardIdx === 3 ? 'plc-active' : ''}}">
+          <view class="plc-lock"><view class="icon" style="width:16px;height:16px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect width=%2218%22 height=%2211%22 x=%223%22 y=%2211%22 rx=%222%22 ry=%222%22/%3E%3Cpath d=%22M7 11V7a5 5 0 0 1 10 0v4%22/%3E%3C/svg%3E');background-color:#ffffff"></view></view>
+          <view class="plc-name">黄金会员</view>
+          <view class="plc-desc">至尊折扣，全套尊享服务</view>
+          <view class="plc-points">需要 <text style="font-size:22px;font-weight:700">15,000</text> 积分</view>
+          <view class="plc-bar"><view class="plc-bar-fill" style="width:0%"></view></view>
+        </view>
+      </swiper-item>
+    </swiper>
+    <view class="points-dots">
+      <view class="points-dot {{currentCardIdx === 0 ? 'active' : ''}}"></view>
+      <view class="points-dot {{currentCardIdx === 1 ? 'active' : ''}}"></view>
+      <view class="points-dot {{currentCardIdx === 2 ? 'active' : ''}}"></view>
+      <view class="points-dot {{currentCardIdx === 3 ? 'active' : ''}}"></view>
+    </view>
+  </view>
+
+  <view class="points-overview">
+    <view class="points-ov-item">
+      <view class="points-ov-num">{{pointInfo.total_earned || 0}}</view>
+      <view class="points-ov-label">累计获得</view>
+    </view>
+    <view class="points-ov-item">
+      <view class="points-ov-num">{{pointInfo.total_spent || 0}}</view>
+      <view class="points-ov-label">累计消费</view>
+    </view>
+  </view>
+
+  <view class="points-filter">
+    <view class="points-filter-btn {{filterType === '全部' ? 'active' : ''}}" bindtap="setFilter" data-type="全部">全部</view>
+    <view class="points-filter-btn {{filterType === '收入' ? 'active' : ''}}" bindtap="setFilter" data-type="收入">收入</view>
+    <view class="points-filter-btn {{filterType === '支出' ? 'active' : ''}}" bindtap="setFilter" data-type="支出">支出</view>
+  </view>
+
+  <view class="points-list">
+    <view wx:for="{{transactions}}" wx:key="id" class="points-item" wx:if="{{filterType === '全部' || (filterType === '收入' && item._direction === 'income') || (filterType === '支出' && item._direction === 'expense')}}">
+      <view class="points-item-icon {{item._direction === 'income' ? 'income' : 'expense'}}">{{item._direction === 'income' ? '收' : '支'}}</view>
+      <view class="points-item-info">
+        <view class="points-item-desc">{{item.description || item.source || '积分变动'}}</view>
+        <view class="points-item-time">{{item.created_at}} | 余额 {{item.balance_after}}</view>
+      </view>
+      <view class="points-item-val {{item._direction === 'income' ? 'income' : 'expense'}}">{{item._direction === 'income' ? '+' : '-'}}{{item._amount}}</view>
+    </view>
+  </view>
+</view>

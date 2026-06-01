@@ -1,0 +1,60 @@
+openapi: 3.0.0
+info:
+  title: 医生查询
+  version: 2.0.0
+  description: 获取医生列表
+paths:
+  /api/coze/doctors:
+    get:
+      operationId: getDoctors
+      summary: 获取医生列表
+      description: |
+        获取医生列表信息。
+        调用时机：用户询问医生、或预约时需要选择医生。
+        建议：如用户已选定服务/门店，传入对应参数以筛选能提供该服务的医生。
+      parameters:
+        - name: store_name
+          in: query
+          description: 门店名称，模糊匹配
+          required: false
+          schema:
+            type: string
+        - name: service_name
+          in: query
+          description: 服务名称，模糊匹配
+          required: false
+          schema:
+            type: string
+        - name: keyword
+          in: query
+          description: 医生名称关键词，模糊匹配
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 成功返回医生列表
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          description: 医生ID
+                        name:
+                          type: string
+                          description: 医生姓名
+                        introduction:
+                          type: string
+                          description: 医生介绍
+                        store_name:
+                          type: string
+                          description: 所属门店名称

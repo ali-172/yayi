@@ -1,0 +1,37 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/home/home",
+    "pages/appt/appt",
+    "pages/ai/ai",
+    "pages/health/health",
+    "pages/profile/profile",
+    "pages/store-detail/store-detail",
+    "pages/booking/booking",
+    "pages/my-appt/my-appt",
+    "pages/banner-detail/banner-detail",
+    "pages/report-detail/report-detail",
+    "pages/report-image/report-image",
+    "pages/service-detail/service-detail",
+    "pages/event-detail/event-detail",
+    "pages/share/share",
+    "pages/points/points",
+    "pages/calendar/calendar"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "backgroundColor": "#eeeeee",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "custom": true,
+    "list": [
+      { "pagePath": "pages/home/home", "text": "首页" },
+      { "pagePath": "pages/appt/appt", "text": "预约" },
+      { "pagePath": "pages/ai/ai", "text": "AI助手" },
+      { "pagePath": "pages/health/health", "text": "档案" },
+      { "pagePath": "pages/profile/profile", "text": "我的" }
+    ]
+  },
+  "usingComponents": {}
+}

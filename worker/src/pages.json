@@ -1,0 +1,123 @@
+{
+  "pages": [
+    {
+      "path": "pages/login/login",
+      "style": {
+        "navigationBarTitleText": "登录",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/tabs/receptionist-home",
+      "style": {
+        "navigationBarTitleText": "前台首页",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/tabs/receptionist-appointments",
+      "style": {
+        "navigationBarTitleText": "门店预约",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/tabs/receptionist-customers",
+      "style": {
+        "navigationBarTitleText": "客户列表",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/tabs/receptionist-profile",
+      "style": {
+        "navigationBarTitleText": "我的",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/tabs/doctor-home",
+      "style": {
+        "navigationBarTitleText": "医师首页",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/tabs/doctor-appointments",
+      "style": {
+        "navigationBarTitleText": "我的预约",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/tabs/doctor-customers",
+      "style": {
+        "navigationBarTitleText": "我的客户",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/tabs/doctor-profile",
+      "style": {
+        "navigationBarTitleText": "我的",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/customer-detail/customer-detail",
+      "style": {
+        "navigationBarTitleText": "客户详情",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/create-medical-record/create-medical-record",
+      "style": {
+        "navigationBarTitleText": "新建病例",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/pdf-viewer/pdf-viewer",
+      "style": {
+        "navigationBarTitleText": "PDF预览",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/create-examination-report/create-examination-report",
+      "style": {
+        "navigationBarTitleText": "新建检查报告",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/examination-report-detail/examination-report-detail",
+      "style": {
+        "navigationBarTitleText": "检查报告详情",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/upload-after-photos/upload-after-photos",
+      "style": {
+        "navigationBarTitleText": "上传治疗后照片",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/report-long-image-viewer/report-long-image-viewer",
+      "style": {
+        "navigationBarTitleText": "报告详情",
+        "navigationStyle": "custom"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "工人端",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "backgroundColor": "#F5F5F5"
+  }
+}
+

@@ -1,0 +1,63 @@
+<view class="page-container" style="padding-top: {{navBarHeight}}px; padding-bottom: 60px;">
+  <view class="nav-bar" style="padding-top: {{navBarHeight - 44}}px;">
+    <button class="nav-bar-back" bindtap="goBack" style="margin:0;padding:0;">
+      <view class="icon" style="width:18px;height:18px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m15 18-6-6 6-6%22/%3E%3C/svg%3E');background-color:currentColor"></view>
+    </button>
+    <view class="nav-bar-title">预约日历</view>
+    <view class="nav-bar-right"></view>
+  </view>
+
+  <view class="cal-header">
+    <view class="cal-month">
+      <text class="cal-month-num">{{calMonth}}</text>
+      <text class="cal-month-label">月</text>
+    </view>
+    <view class="cal-nav">
+      <text class="cal-nav-year">{{calYear}}</text>
+      <button class="cal-nav-btn" bindtap="calPrev">
+        <view class="icon" style="width:16px;height:16px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m15 18-6-6 6-6%22/%3E%3C/svg%3E');background-color:currentColor"></view>
+      </button>
+      <button class="cal-nav-btn" bindtap="calNext">
+        <view class="icon" style="width:16px;height:16px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m9 18 6-6-6-6%22/%3E%3C/svg%3E');background-color:currentColor"></view>
+      </button>
+    </view>
+  </view>
+
+  <view class="cal-grid">
+    <view class="cal-weekdays">
+      <text class="cal-wd">日</text><text class="cal-wd">一</text><text class="cal-wd">二</text><text class="cal-wd">三</text><text class="cal-wd">四</text><text class="cal-wd">五</text><text class="cal-wd">六</text>
+    </view>
+    <view class="cal-days">
+      <view wx:for="{{days}}" wx:key="index" class="cal-day {{item.type}} {{item.selected ? 'selected' : ''}} {{item.hasAppt ? 'has-appt' : ''}}" bindtap="selectCalDay" data-d="{{item.d}}" data-type="{{item.type}}">
+        {{item.d}}
+      </view>
+    </view>
+  </view>
+
+  <view class="cal-appts">
+    <view class="cal-appts-head">
+      <view class="cal-appts-t">{{calMonth}}月{{calSelectedDay}}日</view>
+      <view class="cal-appts-count">{{appts.length > 0 ? appts.length + ' 个预约' : ''}}</view>
+    </view>
+    <view class="cal-appt-list">
+      <block wx:if="{{appts.length === 0}}">
+        <view class="empty" style="padding: 30px;">
+          <view class="icon" style="width:32px;height:32px;color:var(--t4);-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M8 2v4%22/%3E%3Cpath d=%22M16 2v4%22/%3E%3Crect width=%2218%22 height=%2218%22 x=%223%22 y=%224%22 rx=%222%22/%3E%3Cpath d=%22M3 10h18%22/%3E%3Cpath d=%22m14 14-4 4%22/%3E%3Cpath d=%22m10 14 4 4%22/%3E%3C/svg%3E');background-color:currentColor;margin-bottom:12px;"></view>
+          <view class="empty-text" style="font-size:14px;color:var(--t3);">当日暂无预约安排</view>
+        </view>
+      </block>
+      <block wx:else>
+        <view wx:for="{{appts}}" wx:key="index" class="cal-appt-item">
+          <view class="cal-appt-time">{{item.time}}</view>
+          <view class="cal-appt-card {{item.status === '已完成' ? 'done' : item.status === '已取消' ? 'cancelled' : ''}}">
+            <view class="cal-appt-card-top">
+              <view class="cal-appt-card-svc">{{item.svc}}</view>
+              <view class="tag {{item.status === '待服务' ? 'tag-green' : item.status === '已完成' ? 'tag-blue' : 'tag-gray'}}">{{item.status}}</view>
+            </view>
+            <view class="cal-appt-card-info">{{item.clinic}} · {{item.doc}}</view>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>

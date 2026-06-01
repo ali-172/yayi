@@ -1,0 +1,32 @@
+<view class="page-container" style="background:#000;">
+  <button class="report-img-back" bindtap="goBack" style="top: {{navBarHeight - 36}}px;">
+    <view class="icon" style="width:20px;height:20px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m15 18-6-6 6-6%22/%3E%3C/svg%3E');background-color:#ffffff"></view>
+  </button>
+  <scroll-view scroll-y style="height: 100vh;">
+    <view class="report-img-viewer">
+      <view wx:if="{{loading}}" class="report-img-placeholder">
+        <view style="font-size:14px;">加载中...</view>
+      </view>
+      <view wx:elif="{{!imageList.length}}" class="report-img-placeholder">
+        <view class="icon" style="width:40px;height:40px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z%22/%3E%3Cpolyline points=%2214 2 14 8 20 8%22/%3E%3Ccircle cx=%2210%22 cy=%2213%22 r=%222%22/%3E%3Cpath d=%22m20 17-1.09-1.09a2 2 0 0 0-2.82 0L10 22%22/%3E%3C/svg%3E');background-color:currentColor"></view>
+        <view style="font-size:14px;">暂无报告图片</view>
+      </view>
+      <view wx:else style="width:100%;">
+        <view style="color:#fff;font-size:12px;opacity:0.8;padding:0 6px 10px;">
+          <text>检查日期：{{examinationDate || '--'}}</text>
+          <text style="margin-left:12px;">评分：{{rating || '--'}}</text>
+        </view>
+        <image
+          wx:for="{{imageList}}"
+          wx:key="*this"
+          src="{{item}}"
+          mode="widthFix"
+          data-url="{{item}}"
+          bindtap="previewImage"
+          style="width:100%;border-radius:12px;margin-bottom:10px;background:#1a1a1a;"
+        />
+        <view style="font-size:12px;color:#666;text-align:center;padding:6px 0 12px;">点击图片可预览</view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

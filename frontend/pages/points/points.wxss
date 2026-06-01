@@ -1,0 +1,188 @@
+.points-hero {
+  background: linear-gradient(135deg, #1a1a1a, #333);
+  padding: 0 0 16px;
+}
+.points-cards-scroll {
+  height: 180px;
+  width: 100%;
+}
+.points-level-card {
+  height: 100%;
+  margin: 0 6px;
+  border-radius: var(--r-l);
+  padding: 20px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+  opacity: 0.5;
+  transform: scale(0.88);
+  box-sizing: border-box;
+}
+.points-level-card.plc-active {
+  opacity: 1;
+  transform: scale(1);
+}
+.points-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+.points-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  transition: all 0.3s ease;
+}
+.points-dot.active {
+  width: 18px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.8);
+}
+.plc-green { background: linear-gradient(135deg, var(--pri), var(--pri-400)); }
+.plc-black { background: linear-gradient(135deg, #1a1a1a, #444); }
+.plc-purple { background: linear-gradient(135deg, #6D28D9, #A78BFA); }
+.plc-gold { background: linear-gradient(135deg, #B45309, #F59E0B); }
+
+.plc-current {
+  font-size: 10px;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 2px 8px;
+  border-radius: var(--r-f);
+  display: inline-block;
+  margin-bottom: 8px;
+}
+.plc-name {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.plc-desc {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-bottom: 12px;
+}
+.plc-points {
+  font-size: 13px;
+  opacity: 0.85;
+}
+.plc-bar {
+  height: 3px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+.plc-bar-fill {
+  height: 100%;
+  background: #fff;
+  border-radius: 2px;
+}
+.plc-lock {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  opacity: 0.5;
+}
+
+.points-overview {
+  display: flex;
+  gap: 12px;
+  padding: 20px;
+}
+.points-ov-item {
+  flex: 1;
+  text-align: center;
+  padding: 16px;
+  border: 1px solid var(--bd);
+  border-radius: var(--r-m);
+}
+.points-ov-num {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--t1);
+}
+.points-ov-label {
+  font-size: 11px;
+  color: var(--t3);
+  margin-top: 2px;
+}
+
+.points-filter {
+  display: flex;
+  gap: 0;
+  padding: 0 20px;
+  margin-bottom: 16px;
+}
+.points-filter-btn {
+  flex: 1;
+  padding: 8px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--t3);
+  border-bottom: 2px solid transparent;
+}
+.points-filter-btn.active {
+  color: var(--pri);
+  border-bottom-color: var(--pri);
+  font-weight: 600;
+}
+
+.points-list {
+  padding: 0 20px;
+}
+.points-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--bd);
+}
+.points-item:last-child {
+  border-bottom: none;
+}
+.points-item-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-m);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.points-item-icon.income {
+  background: var(--pri-l);
+  color: var(--pri);
+}
+.points-item-icon.expense {
+  background: #FEE2E2;
+  color: #DC2626;
+}
+.points-item-info {
+  flex: 1;
+}
+.points-item-desc {
+  font-size: 14px;
+  font-weight: 500;
+}
+.points-item-time {
+  font-size: 11px;
+  color: var(--t3);
+  margin-top: 2px;
+}
+.points-item-val {
+  font-size: 16px;
+  font-weight: 700;
+  text-align: right;
+}
+.points-item-val.income {
+  color: var(--pri);
+}
+.points-item-val.expense {
+  color: var(--t1);
+}

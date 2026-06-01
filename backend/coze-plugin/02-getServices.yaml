@@ -1,0 +1,60 @@
+openapi: 3.0.0
+info:
+  title: 项目查询
+  version: 2.0.0
+  description: 获取服务项目列表及价格
+paths:
+  /api/coze/services:
+    get:
+      operationId: getServices
+      summary: 获取服务项目列表
+      description: |
+        获取服务项目列表及价格信息。
+        调用时机：用户询问项目/价格、或预约时需要确认服务。
+        无前置依赖，但如需按门店筛选，可先调用门店查询获取门店名称。
+      parameters:
+        - name: store_name
+          in: query
+          description: 门店名称，模糊匹配
+          required: false
+          schema:
+            type: string
+        - name: keyword
+          in: query
+          description: 服务名称关键词，模糊匹配
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 成功返回服务列表
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          description: 服务ID
+                        name:
+                          type: string
+                          description: 服务名称
+                        description:
+                          type: string
+                          description: 服务介绍
+                        price:
+                          type: number
+                          description: 价格（元）
+                        duration:
+                          type: integer
+                          description: 时长（分钟）
+                        store_name:
+                          type: string
+                          description: 所属门店名称

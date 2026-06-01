@@ -1,0 +1,165 @@
+.cal-header {
+  padding: 0 20px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cal-month {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.cal-month-num {
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--t1);
+  line-height: 1;
+}
+.cal-month-label {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--t1);
+}
+.cal-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.cal-nav-year {
+  font-size: 13px;
+  color: var(--t3);
+  margin-right: 8px;
+}
+.cal-nav-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-f);
+  border: 1px solid var(--bd);
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--t2);
+  padding: 0;
+  margin: 0;
+}
+
+.cal-grid {
+  padding: 0 20px;
+  margin-bottom: 20px;
+}
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  margin-bottom: 8px;
+}
+.cal-wd {
+  font-size: 11px;
+  color: var(--t4);
+  font-weight: 500;
+}
+.cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.cal-day {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-s);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--t1);
+  position: relative;
+}
+.cal-day.other {
+  color: var(--t4);
+}
+.cal-day.today {
+  color: var(--pri);
+  font-weight: 700;
+}
+.cal-day.selected {
+  background: var(--pri);
+  color: #fff;
+}
+.cal-day.has-appt::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 1px;
+  background: var(--pri);
+}
+.cal-day.selected.has-appt::after {
+  background: #fff;
+}
+
+.cal-appts {
+  padding: 0 20px;
+}
+.cal-appts-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.cal-appts-t {
+  font-size: 16px;
+  font-weight: 600;
+}
+.cal-appts-count {
+  font-size: 12px;
+  color: var(--t3);
+}
+.cal-appt-item {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.cal-appt-time {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--t2);
+  padding-top: 12px;
+  width: 48px;
+  flex-shrink: 0;
+}
+.cal-appt-card {
+  flex: 1;
+  border-left: 3px solid var(--pri);
+  padding: 12px 14px;
+  background: var(--bg2);
+  border-radius: 0 var(--r-m) var(--r-m) 0;
+}
+.cal-appt-card.done {
+  border-left-color: var(--pri-ll);
+}
+.cal-appt-card.cancelled {
+  border-left-color: var(--t4);
+}
+.cal-appt-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+.cal-appt-card-svc {
+  font-size: 14px;
+  font-weight: 600;
+}
+.cal-appt-card-info {
+  font-size: 12px;
+  color: var(--t3);
+}
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}

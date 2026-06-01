@@ -1,0 +1,39 @@
+<view class="page-container" style="padding-top: {{navBarHeight}}px; padding-bottom: 60px;">
+  <view class="nav-bar" style="justify-content:center; padding-top: {{navBarHeight - 44}}px;">
+    <view class="nav-bar-title" style="position:static;transform:none">预约</view>
+  </view>
+  
+  <view class="search-bar" bindtap="toastMsg">
+    <view class="icon" style="width:16px;height:16px;color:var(--t4);-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2211%22 cy=%2211%22 r=%228%22/%3E%3Cpath d=%22m21 21-4.3-4.3%22/%3E%3C/svg%3E');background-color:currentColor"></view>
+    <text class="search-bar-t">搜索门店</text>
+  </view>
+
+  <view style="padding:0 20px;margin-bottom:12px">
+    <view class="sec-t" style="font-size:18px">附近门店</view>
+  </view>
+
+  <view class="clinic-list">
+    <view wx:if="{{loading}}" class="clinic-empty">正在加载门店...</view>
+    <block wx:elif="{{stores.length}}">
+      <view wx:for="{{stores}}" wx:key="id" class="clinic-item" data-id="{{item.id}}" bindtap="goBookingWithStore">
+        <view class="clinic-img">
+          <view class="clinic-img-bg" style="background: {{item.image_url ? 'url(' + item.image_url + ') center/cover no-repeat' : 'linear-gradient(135deg,#b8d4c8,#3d7d68)'}}"></view>
+        </view>
+        <view class="clinic-info">
+          <view class="clinic-name">{{item.name || '门店'}}</view>
+          <view class="clinic-row">
+            <view class="clinic-rating">
+              <view class="icon" style="width:13px;height:13px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpolygon points=%2212 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2%22/%3E%3C/svg%3E');background-color:currentColor"></view>
+              {{item.rating || 5}}
+            </view>
+            <view class="clinic-dist">
+              <view class="icon" style="width:12px;height:12px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z%22/%3E%3Ccircle cx=%2212%22 cy=%2210%22 r=%223%22/%3E%3C/svg%3E');background-color:currentColor"></view>
+              {{item.address || '地址待完善'}}
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="clinic-empty">暂无门店数据</view>
+  </view>
+</view>

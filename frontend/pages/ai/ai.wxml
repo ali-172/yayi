@@ -1,0 +1,47 @@
+<view class="page-container" style="padding-top: {{navBarHeight}}px;">
+  <view class="nav-bar ai-header" style="padding-top: {{navBarHeight - 44}}px; justify-content: space-between;">
+    <view class="ai-header-t">AI 牙科助手</view>
+    <view class="ai-status {{isConnected ? 'online' : 'offline'}}">
+      <view class="ai-status-dot"></view>
+      {{isConnected ? '在线' : '连接中'}}
+    </view>
+  </view>
+
+  <scroll-view class="ai-msgs" scroll-y scroll-into-view="{{scrollIntoView}}">
+    <view wx:if="{{!aiStarted}}" class="ai-welcome">
+      <view class="ai-avatar">
+        <view class="icon" style="width:28px;height:28px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 8V4H8%22/%3E%3Crect width=%2216%22 height=%2212%22 x=%224%22 y=%228%22 rx=%222%22/%3E%3Cpath d=%22M2 14h2%22/%3E%3Cpath d=%22M20 14h2%22/%3E%3Cpath d=%22M15 13v2%22/%3E%3Cpath d=%22M9 13v2%22/%3E%3C/svg%3E');background-color:currentColor"></view>
+      </view>
+      <view class="ai-welcome-t">嗨！我是你的牙科小助手</view>
+      <view class="ai-welcome-sub">有什么牙齿问题都可以问我哦~</view>
+      <view class="ai-quick">
+        <button class="ai-quick-btn" bindtap="aiAsk" data-q="种植牙大概多少钱？">种植牙大概多少钱？</button>
+        <button class="ai-quick-btn" bindtap="aiAsk" data-q="洗牙会痛吗？">洗牙会痛吗？</button>
+        <button class="ai-quick-btn" bindtap="aiAsk" data-q="智齿一定要拔吗？">智齿一定要拔吗？</button>
+        <button class="ai-quick-btn" bindtap="aiAsk" data-q="如何预约专家号？">如何预约专家号？</button>
+      </view>
+    </view>
+
+    <view wx:for="{{msgs}}" wx:key="index" class="ai-msg {{item.type === 'bot' ? 'ai-msg-bot' : 'ai-msg-user'}}">
+      <view wx:if="{{item.type === 'bot'}}" class="ai-msg-av">
+        <view class="icon" style="width:16px;height:16px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 8V4H8%22/%3E%3Crect width=%2216%22 height=%2212%22 x=%224%22 y=%228%22 rx=%222%22/%3E%3Cpath d=%22M2 14h2%22/%3E%3Cpath d=%22M20 14h2%22/%3E%3Cpath d=%22M15 13v2%22/%3E%3Cpath d=%22M9 13v2%22/%3E%3C/svg%3E');background-color:currentColor"></view>
+      </view>
+      <view class="ai-msg-bubble">
+        <block wx:if="{{item.typing}}">
+          <view class="ai-typing"><view></view><view></view><view></view></view>
+        </block>
+        <block wx:else>
+          <text>{{item.content}}</text>
+        </block>
+      </view>
+    </view>
+    <view id="msg-bottom" style="height: 20px;"></view>
+  </scroll-view>
+
+  <view class="ai-input-bar">
+    <input class="ai-input" placeholder="输入您的问题..." value="{{inputValue}}" bindinput="inputChange" bindconfirm="aiAsk" confirm-type="send" disabled="{{isLoading}}" />
+    <button class="ai-send" bindtap="aiAsk" loading="{{isLoading}}" disabled="{{isLoading}}">
+      <view class="icon" style="width:18px;height:18px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m22 2-7 20-4-9-9-4Z%22/%3E%3Cpath d=%22M22 2 11 13%22/%3E%3C/svg%3E');background-color:#ffffff"></view>
+    </button>
+  </view>
+</view>

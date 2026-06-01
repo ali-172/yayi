@@ -1,0 +1,65 @@
+<view class="page-container" style="padding-top: {{navBarHeight}}px; padding-bottom: 60px;">
+  <view class="nav-bar" style="padding-top: {{navBarHeight - 44}}px;">
+    <button class="nav-bar-back" bindtap="goBack" style="margin:0;padding:0;">
+      <view class="icon" style="width:18px;height:18px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m15 18-6-6 6-6%22/%3E%3C/svg%3E');background-color:currentColor"></view>
+    </button>
+    <view class="nav-bar-title">检查报告</view>
+    <view class="nav-bar-right">
+      <button class="nav-bar-btn" bindtap="toastMsg" style="margin:0;padding:0;">
+        <view class="icon" style="width:18px;height:18px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8%22/%3E%3Cpolyline points=%2216 6 12 2 8 6%22/%3E%3Cline x1=%2212%22 x2=%2212%22 y1=%222%22 y2=%2215%22/%3E%3C/svg%3E');background-color:currentColor"></view>
+      </button>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" style="padding:40px 20px;color:var(--t3);text-align:center;">加载中...</view>
+  <view wx:elif="{{!report}}" style="padding:40px 20px;color:var(--t3);text-align:center;">暂无报告数据</view>
+
+  <block wx:else>
+  <view class="report-status {{ratingClass}}">
+    <view class="report-status-icon">
+      <view class="icon" style="width:24px;height:24px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z%22/%3E%3Cpath d=%22M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27%22/%3E%3C/svg%3E');background-color:#ffffff"></view>
+    </view>
+    <view class="report-status-text">
+      <view class="report-status-grade">{{report.rating || '--'}}</view>
+      <view class="report-status-date">{{report.examination_date || '--'}}</view>
+    </view>
+  </view>
+
+  <view class="report-section">
+    <view class="content-section-t">基本信息</view>
+    <view style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <view style="font-size:13px;color:var(--t3);padding:6px 0;">姓名：<text style="color:var(--t1)">{{report.customer_name || '--'}}</text></view>
+      <view style="font-size:13px;color:var(--t3);padding:6px 0;">性别：<text style="color:var(--t1)">{{report.customer_gender || '--'}}</text></view>
+      <view style="font-size:13px;color:var(--t3);padding:6px 0;">年龄：<text style="color:var(--t1)">{{report.customer_age || '--'}}岁</text></view>
+      <view style="font-size:13px;color:var(--t3);padding:6px 0;">机构：<text style="color:var(--t1)">{{report.store_name || (report.store ? report.store.name : '--')}}</text></view>
+    </view>
+    <view style="font-size:13px;color:var(--t3);padding:6px 0;">主诉：<text style="color:var(--t1)">{{report.chief_complaint || '口腔检查报告'}}</text></view>
+  </view>
+
+  <view class="report-section">
+    <view class="content-section-t">检查结果</view>
+    <view class="report-grid">
+      <view class="report-grid-item"><view class="report-grid-num">28</view><view class="report-grid-label">现有牙齿</view></view>
+      <view class="report-grid-item"><view class="report-grid-num">0</view><view class="report-grid-label">缺失牙齿</view></view>
+      <view class="report-grid-item"><view class="report-grid-num">4</view><view class="report-grid-label">智齿数量</view></view>
+      <view class="report-grid-item"><view class="report-grid-num">1</view><view class="report-grid-label">缺损牙齿</view></view>
+      <view class="report-grid-item"><view class="report-grid-num">0</view><view class="report-grid-label">义齿数量</view></view>
+      <view class="report-grid-item"><view class="report-grid-num">6月</view><view class="report-grid-label">建议周期</view></view>
+    </view>
+  </view>
+
+  <view class="report-section">
+    <view class="content-section-t">总结</view>
+    <view class="content-text">{{summaryText}}</view>
+  </view>
+
+  <view class="report-section">
+    <view class="content-section-t">图片列表</view>
+    <view wx:if="{{imageList.length}}" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <image wx:for="{{imageList}}" wx:key="*this" src="{{item}}" mode="aspectFill" data-url="{{item}}" bindtap="previewImage" style="aspect-ratio:4/3;border-radius:var(--r-m);background:var(--bg2);" />
+    </view>
+    <view wx:else style="font-size:13px;color:var(--t3);">暂无报告图片</view>
+    <button class="btn btn-out btn-sm" bindtap="goReportImage" style="display:inline-flex;margin-top:12px;">查看长图</button>
+  </view>
+  </block>
+</view>

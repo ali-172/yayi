@@ -1,0 +1,38 @@
+{
+  "name": "doctor-appointment-backend",
+  "version": "1.0.0",
+  "description": "医师预约系统后端服务",
+  "main": "src/server.js",
+  "scripts": {
+    "init-db": "node create-database.js",
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "migrate:local-images-to-oss": "node scripts/migrate-local-images-to-oss.js"
+  },
+  "keywords": [
+    "appointment",
+    "medical",
+    "backend"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@alicloud/pop-core": "^1.8.0",
+    "ali-oss": "^6.23.0",
+    "axios": "^1.13.1",
+    "bcryptjs": "^2.4.3",
+    "canvas": "^2.11.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-validator": "^7.0.1",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.6.5",
+    "sequelize": "^6.35.0",
+    "uuid": "^13.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

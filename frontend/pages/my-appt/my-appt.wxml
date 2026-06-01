@@ -1,0 +1,46 @@
+<view class="page-container" style="padding-top: {{navBarHeight}}px; padding-bottom: 60px;">
+  <view class="nav-bar" style="padding-top: {{navBarHeight - 44}}px;">
+    <button class="nav-bar-back" bindtap="goBack" style="margin:0;padding:0;">
+      <view class="icon" style="width:18px;height:18px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m15 18-6-6 6-6%22/%3E%3C/svg%3E');background-color:currentColor"></view>
+    </button>
+    <view class="nav-bar-title">我的预约</view>
+    <view class="nav-bar-right"></view>
+  </view>
+
+  <view class="appt-list">
+    <view wx:for="{{appointments}}" wx:key="id" class="appt-card">
+      <view class="appt-card-top">
+        <view class="appt-card-svc">{{item.service.name}}</view>
+        <view class="tag {{item.statusClass}}">{{item.statusText}}</view>
+      </view>
+      <view class="appt-card-rows">
+        <view class="appt-card-row">
+          {{item.store.name}}
+        </view>
+        <view class="appt-card-row">
+          <view class="icon" style="width:14px;height:14px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%228%22 r=%225%22/%3E%3Cpath d=%22M20 21a8 8 0 0 0-16 0%22/%3E%3C/svg%3E');background-color:var(--t4)"></view>
+          {{item.doctor ? item.doctor.name : '未指定医师'}}
+        </view>
+        <view class="appt-card-row">
+          <view class="icon" style="width:14px;height:14px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect width=%2218%22 height=%2218%22 x=%223%22 y=%224%22 rx=%222%22 ry=%222%22/%3E%3Cline x1=%2216%22 x2=%2216%22 y1=%222%22 y2=%226%22/%3E%3Cline x1=%228%22 x2=%228%22 y1=%222%22 y2=%226%22/%3E%3Cline x1=%223%22 x2=%2221%22 y1=%2210%22 y2=%2210%22/%3E%3C/svg%3E');background-color:var(--t4)"></view>
+          {{item.appointment_date}} {{item.appointment_time}}
+        </view>
+      </view>
+      <view class="appt-card-actions">
+        <button wx:if="{{item.status === 'booked'}}" class="btn btn-out btn-sm" bindtap="confirmCancel" data-id="{{item.id}}">取消预约</button>
+        <button wx:if="{{item.status === 'booked'}}" class="btn btn-pri btn-sm" bindtap="showQR" data-item="{{item}}">出示核销码</button>
+      </view>
+    </view>
+    <view wx:if="{{appointments.length === 0}}" class="appt-empty">暂无预约记录</view>
+  </view>
+
+  <view wx:if="{{showQrModal}}" class="qr-mask" bindtap="closeQrModal">
+    <view class="qr-modal" catchtap="noop">
+      <view class="qr-title">出示核销码</view>
+      <image class="qr-image" src="{{qrImageUrl}}" mode="aspectFit"></image>
+      <view class="qr-sub">状态：{{verifyStatusText}}</view>
+      <view class="qr-hint">门店核销后将自动刷新状态</view>
+      <button class="btn btn-out btn-sm" bindtap="closeQrModal">关闭</button>
+    </view>
+  </view>
+</view>

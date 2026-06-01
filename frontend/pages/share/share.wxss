@@ -1,0 +1,143 @@
+.share-top {
+  background: linear-gradient(135deg, var(--pri), var(--pri-400));
+  padding: 20px;
+  color: #fff;
+  text-align: center;
+}
+.share-top-tag {
+  display: inline-block;
+  font-size: 11px;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 3px 12px;
+  border-radius: var(--r-f);
+  margin-bottom: 12px;
+}
+.share-top-title {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.share-top-sub {
+  font-size: 14px;
+  opacity: 0.85;
+  margin-bottom: 4px;
+}
+.share-top-desc {
+  font-size: 12px;
+  opacity: 0.65;
+}
+
+.share-card {
+  margin: -20px 20px 20px;
+  background: var(--bg);
+  border-radius: var(--r-xl);
+  padding: 24px 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 1;
+}
+.share-card-label {
+  text-align: center;
+  font-size: 12px;
+  color: var(--t3);
+  margin-bottom: 16px;
+  letter-spacing: 2px;
+}
+.share-qr {
+  width: 180px;
+  height: 180px;
+  margin: 0 auto 16px;
+  background: var(--bg2);
+  border-radius: var(--r-m);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--t4);
+}
+.share-hint {
+  text-align: center;
+  font-size: 12px;
+  color: var(--t3);
+  margin-bottom: 20px;
+}
+.share-divider {
+  border-top: 2px dashed var(--bd);
+  margin: 0 -20px 20px;
+  position: relative;
+}
+.share-divider::before,
+.share-divider::after {
+  content: '';
+  position: absolute;
+  top: -10px;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--r-f);
+  background: var(--bg2);
+}
+.share-divider::before {
+  left: -10px;
+}
+.share-divider::after {
+  right: -10px;
+}
+.share-stats {
+  display: flex;
+  justify-content: space-around;
+}
+.share-stat {
+  text-align: center;
+}
+.share-stat-num {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--pri);
+}
+.share-stat-label {
+  font-size: 11px;
+  color: var(--t3);
+}
+
+.share-rules {
+  padding: 0 20px;
+  margin-bottom: 20px;
+}
+.share-rules-t {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.share-rule {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--bd);
+}
+.share-rule:last-child {
+  border-bottom: none;
+}
+.share-rule-num {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-f);
+  background: var(--pri-l);
+  color: var(--pri);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.share-rule-text {
+  flex: 1;
+}
+.share-rule-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.share-rule-desc {
+  font-size: 12px;
+  color: var(--t3);
+}

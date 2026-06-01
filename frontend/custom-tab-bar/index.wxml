@@ -1,0 +1,12 @@
+<view class="tab-bar">
+  <view wx:for="{{list}}" wx:key="index" class="tab {{item.isSpecial ? 'tab-ai' : ''}} {{selected === index ? 'active' : ''}}" data-path="{{item.pagePath}}" data-index="{{index}}" bindtap="switchTab">
+    <view wx:if="{{item.isSpecial}}" class="tab-ai-c">
+      <view class="icon" style="-webkit-mask-image: url('{{item.icon}}'); mask-image: url('{{item.icon}}'); background-color: #ffffff;"></view>
+    </view>
+    <block wx:else>
+      <view class="icon" style="-webkit-mask-image: url('{{item.icon}}'); mask-image: url('{{item.icon}}'); background-color: {{selected === index ? selectedColor : color}};"></view>
+      <view class="tab-label" style="color: {{selected === index ? selectedColor : color}}; font-weight: {{selected === index ? 600 : 500}};">{{item.text}}</view>
+    </block>
+    <view wx:if="{{item.isSpecial}}" class="tab-label" style="color: {{selected === index ? selectedColor : color}}; font-weight: {{selected === index ? 600 : 500}};">{{item.text}}</view>
+  </view>
+</view>

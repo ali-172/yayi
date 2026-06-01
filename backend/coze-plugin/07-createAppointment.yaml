@@ -1,0 +1,100 @@
+openapi: 3.0.0
+info:
+  title: 创建预约
+  version: 2.0.0
+  description: 为用户创建新预约
+paths:
+  /api/coze/appointments:
+    post:
+      operationId: createAppointment
+      summary: 创建预约
+      description: |
+        为用户创建新预约。
+        前置依赖（必须按顺序完成）：
+        1. 确认服务名称（可通过项目查询或用户直接告知）
+        2. 确认门店名称（可通过门店查询或用户直接告知）
+        3. 确认医生名称（可通过医生查询或用户直接告知/"随便安排"）
+        4. 确认日期（用户告知）
+        5. 调用可预约时间查询获取可选时间
+        6. 确认时间（必须在可预约时间列表中）
+        7. 调用用户信息查询判断是否已绑定手机
+        8. 确认姓名（用户告知）
+        9. 确认手机号（用户告知或使用已绑定手机）
+        10. 向用户展示确认单，获得用户确认后才能调用
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - user_id
+                - store_name
+                - service_name
+                - doctor_name
+                - appointment_date
+                - appointment_time
+                - customer_name
+                - customer_phone
+              properties:
+                user_id:
+                  type: string
+                  description: 用户ID，从系统消息中获取
+                store_name:
+                  type: string
+                  description: 门店名称
+                service_name:
+                  type: string
+                  description: 服务名称
+                doctor_name:
+                  type: string
+                  description: 医生名称
+                appointment_date:
+                  type: string
+                  description: 预约日期，格式 YYYY-MM-DD
+                appointment_time:
+                  type: string
+                  description: 预约时间，格式 HH:mm，必须是可预约时间查询返回的时间
+                customer_name:
+                  type: string
+                  description: 客户姓名，从对话中获取
+                customer_phone:
+                  type: string
+                  description: 客户手机号，从对话中获取或使用已绑定手机号
+                remark:
+                  type: string
+                  description: 备注信息（可选）
+      responses:
+        '200':
+          description: 预约创建成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        description: 预约ID
+                      store_name:
+                        type: string
+                        description: 门店名称
+                      service_name:
+                        type: string
+                        description: 服务名称
+                      doctor_name:
+                        type: string
+                        description: 医生姓名
+                      appointment_date:
+                        type: string
+                        description: 预约日期
+                      appointment_time:
+                        type: string
+                        description: 预约时间
+                      status:
+                        type: string
+                        description: 预约状态

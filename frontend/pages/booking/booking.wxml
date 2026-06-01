@@ -1,0 +1,125 @@
+<view class="page-container" style="padding-top: {{navBarHeight}}px; padding-bottom: 72px;">
+  <view class="nav-bar" style="padding-top: {{navBarHeight - 44}}px;">
+    <button class="nav-bar-back" bindtap="bookingBack" style="margin:0;padding:0;">
+      <view class="icon" style="width:18px;height:18px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m15 18-6-6 6-6%22/%3E%3C/svg%3E');background-color:currentColor"></view>
+    </button>
+    <view class="nav-bar-title">预约服务</view>
+    <view class="nav-bar-right"></view>
+  </view>
+
+  <view class="booking-progress">
+    <text class="booking-step-num">{{bookStep}}/4</text>
+    <view class="booking-bar">
+      <view class="booking-bar-fill" style="width: {{bookStep * 25}}%;"></view>
+    </view>
+  </view>
+
+  <view class="booking-body">
+    <!-- Step 1 -->
+    <block wx:if="{{bookStep === 1}}">
+      <view class="booking-title">选择门店与服务</view>
+      <view class="booking-sub">先选门店，再选您需要的专业服务</view>
+      <scroll-view class="svc-scroll" scroll-x enable-flex>
+        <view style="display:flex;gap:8px;">
+          <view wx:for="{{stores}}" wx:key="id" class="st-c-tag {{bookData.store && bookData.store.id===item.id ? 'active' : ''}}" bindtap="bookSelectStore" data-i="{{index}}">
+            {{item.name}}
+          </view>
+        </view>
+      </scroll-view>
+      <view class="booking-title">选择服务项目</view>
+      <view class="booking-sub">当前门店可预约服务</view>
+      <view class="svc-grid">
+        <view wx:for="{{services}}" wx:key="id" class="svc-grid-c {{bookData.service && bookData.service.id === item.id ? 'selected' : ''}}" bindtap="bookSelectSvc" data-i="{{index}}">
+          <view class="svc-grid-img" style="background: var(--pri-l);">
+            <view class="icon" style="width:28px;height:28px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%2210%22/%3E%3Cpath d=%22m9 12 2 2 4-4%22/%3E%3C/svg%3E');background-color:var(--pri)"></view>
+          </view>
+          <view class="svc-grid-name">{{item.name}}</view>
+          <view class="svc-grid-price">¥{{item.price}}</view>
+        </view>
+      </view>
+    </block>
+
+    <!-- Step 2 -->
+    <block wx:if="{{bookStep === 2}}">
+      <view class="booking-title">选择医师</view>
+      <view class="booking-sub">为您推荐经验丰富的专家团队</view>
+      <view class="doc-list">
+        <view wx:for="{{doctors}}" wx:key="id" class="doc-item {{bookData.doctor && bookData.doctor.id === item.id ? 'selected' : ''}}" bindtap="bookSelectDoc" data-i="{{index}}">
+          <view class="doc-av">
+            <view class="icon" style="width:22px;height:22px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%228%22 r=%225%22/%3E%3Cpath d=%22M20 21a8 8 0 0 0-16 0%22/%3E%3C/svg%3E');background-color:currentColor"></view>
+          </view>
+          <view class="doc-info">
+            <view class="doc-name">{{item.name}}</view>
+            <view class="doc-title">{{item.introduction || '专业医师'}}</view>
+          </view>
+          <view class="doc-check">
+            <view wx:if="{{bookData.doctor && bookData.doctor.id === item.id}}" class="icon" style="width:14px;height:14px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M20 6 9 17l-5-5%22/%3E%3C/svg%3E');background-color:#ffffff"></view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- Step 3 -->
+    <block wx:if="{{bookStep === 3}}">
+      <view class="booking-title">选择预约时间</view>
+      <view class="booking-sub">请选择合适的日期和时段</view>
+      <picker mode="date" value="{{bookData.date}}" bindchange="onDateChange">
+      <view class="time-date-btn">
+        <view class="icon" style="width:18px;height:18px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect width=%2218%22 height=%2218%22 x=%223%22 y=%224%22 rx=%222%22 ry=%222%22/%3E%3Cline x1=%2216%22 x2=%2216%22 y1=%222%22 y2=%226%22/%3E%3Cline x1=%228%22 x2=%228%22 y1=%222%22 y2=%226%22/%3E%3Cline x1=%223%22 x2=%2221%22 y1=%2210%22 y2=%2210%22/%3E%3C/svg%3E');background-color:var(--t3)"></view>
+        <text style="flex:1;font-size:14px;color:{{bookData.date?'var(--t1)':'var(--t4)'}}">{{bookData.date || '请选择日期'}}</text>
+        <view class="icon" style="width:16px;height:16px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m9 18 6-6-6-6%22/%3E%3C/svg%3E');background-color:var(--t4)"></view>
+      </view>
+      </picker>
+      
+      <view wx:if="{{bookData.date}}" class="time-slots">
+        <view wx:for="{{timeSlots}}" wx:key="index" class="time-slot {{bookData.time === item.t ? 'selected' : ''}} {{item.disabled ? 'disabled' : ''}}" bindtap="bookSelectTime" data-t="{{item.t}}" data-disabled="{{item.disabled}}">
+          <view>{{item.t}}</view>
+          <view class="time-slot-status">{{item.disabled ? '已满' : '可预约'}}</view>
+        </view>
+      </view>
+    </block>
+
+    <!-- Step 4 -->
+    <block wx:if="{{bookStep === 4}}">
+      <view class="booking-title">确认预约信息</view>
+      <view class="booking-sub">请核对并填写联系方式</view>
+      <view class="confirm-summary">
+        <view class="confirm-row"><text class="confirm-row-label">预约门店</text><text class="confirm-row-val">{{bookData.store && bookData.store.name}}</text></view>
+        <view class="confirm-row"><text class="confirm-row-label">服务项目</text><text class="confirm-row-val">{{bookData.service && bookData.service.name}}</text></view>
+        <view class="confirm-row"><text class="confirm-row-label">预约医师</text><text class="confirm-row-val">{{bookData.doctor && bookData.doctor.name}}</text></view>
+        <view class="confirm-row"><text class="confirm-row-label">预约时间</text><text class="confirm-row-val">{{bookData.date}} {{bookData.time}}</text></view>
+      </view>
+      
+      <view class="input-group">
+        <view class="input-label">姓名 *</view>
+        <input class="input-field" value="{{bookData.customerName}}" bindinput="onNameInput" placeholder="请输入姓名" />
+      </view>
+      <view class="input-group">
+        <view class="input-label">联系电话 *</view>
+        <input class="input-field" value="{{bookData.customerPhone}}" bindinput="onPhoneInput" placeholder="请输入手机号" />
+      </view>
+      <view class="input-group">
+        <view class="input-label">备注信息</view>
+        <textarea class="textarea-field" value="{{bookData.remark}}" bindinput="onRemarkInput" placeholder="如有特殊需求请留言"></textarea>
+      </view>
+    </block>
+  </view>
+
+  <view class="booking-bottom">
+    <block wx:if="{{bookStep === 1}}">
+      <view class="booking-bottom-info">预计费用 <text style="color:var(--pri);font-size:18px;font-weight:700">¥{{bookData.service ? bookData.service.price : '--'}}</text></view>
+      <button class="btn btn-pri" disabled="{{!bookData.service}}" bindtap="bookNext">下一步</button>
+    </block>
+    <block wx:if="{{bookStep === 2}}">
+      <view class="booking-bottom-info"></view>
+      <button class="btn btn-pri" disabled="{{!bookData.doctor}}" bindtap="bookNext">下一步</button>
+    </block>
+    <block wx:if="{{bookStep === 3}}">
+      <view class="booking-bottom-info"></view>
+      <button class="btn btn-pri" disabled="{{!bookData.time}}" bindtap="bookNext">下一步</button>
+    </block>
+    <block wx:if="{{bookStep === 4}}">
+      <button class="btn btn-pri btn-block" bindtap="bookSubmit" style="height:48px;">确认提交预约</button>
+    </block>
+  </view>
+</view>

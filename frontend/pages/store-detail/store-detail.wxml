@@ -1,0 +1,47 @@
+<view class="page-container" style="padding-bottom: 72px;">
+  <view class="detail-hero">
+    <view class="detail-hero-bg"></view>
+    <view class="detail-hero-ov"></view>
+    <button class="detail-hero-back" bindtap="goBack" style="top: {{navBarHeight - 36}}px;">
+      <view class="icon" style="width:20px;height:20px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m15 18-6-6 6-6%22/%3E%3C/svg%3E');background-color:#ffffff"></view>
+    </button>
+    <view class="detail-hero-info">
+      <view class="detail-hero-tag">营业中 / OPEN</view>
+      <view class="detail-hero-name">瑞尔齿科 · 国贸旗舰店</view>
+      <view class="detail-hero-stats">
+        <view class="detail-stat"><view class="detail-stat-num">4.8</view><view class="detail-stat-label">综合评分</view></view>
+        <view class="detail-stat"><view class="detail-stat-num">326</view><view class="detail-stat-label">月售单量</view></view>
+        <view class="detail-stat"><view class="detail-stat-num">1.2km</view><view class="detail-stat-label">距离门店</view></view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="detail-body">
+    <view class="detail-info-row" bindtap="toastMsg" data-msg="地图功能即将上线">
+      <view class="detail-info-icon"><view class="icon" style="width:18px;height:18px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z%22/%3E%3Ccircle cx=%2212%22 cy=%2210%22 r=%223%22/%3E%3C/svg%3E');background-color:currentColor"></view></view>
+      <view class="detail-info-text">北京市朝阳区国贸大厦A座3层</view>
+      <view class="icon" style="width:16px;height:16px;color:var(--t4);-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m9 18 6-6-6-6%22/%3E%3C/svg%3E');background-color:currentColor"></view>
+    </view>
+    <view class="detail-info-row" bindtap="toastMsg" data-msg="拨打电话: 010-88888888">
+      <view class="detail-info-icon"><view class="icon" style="width:18px;height:18px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z%22/%3E%3C/svg%3E');background-color:currentColor"></view></view>
+      <view class="detail-info-text">010-88888888</view>
+      <view class="icon" style="width:16px;height:16px;color:var(--t4);-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m9 18 6-6-6-6%22/%3E%3C/svg%3E');background-color:currentColor"></view>
+    </view>
+    <view class="detail-info-row">
+      <view class="detail-info-icon"><view class="icon" style="width:18px;height:18px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%2210%22/%3E%3Cpath d=%22M12 6v6l4 2%22/%3E%3C/svg%3E');background-color:currentColor"></view></view>
+      <view class="detail-info-text">09:00 - 18:00</view>
+    </view>
+    
+    <view class="detail-desc">
+      <view class="detail-desc-t">门店简介</view>
+      <view class="detail-desc-p">瑞尔齿科国贸旗舰店是一家集口腔预防、治疗、美容于一体的高端口腔医疗机构。拥有先进的诊疗设备和经验丰富的医师团队，致力于为每一位患者提供专业、舒适、安心的口腔医疗服务。</view>
+    </view>
+  </view>
+
+  <view class="detail-bottom">
+    <button class="btn-home" bindtap="goHome">
+      <view class="icon" style="width:20px;height:20px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z%22/%3E%3Cpolyline points=%229 22 9 12 15 12 15 22%22/%3E%3C/svg%3E');background-color:currentColor"></view>
+    </button>
+    <button class="btn btn-pri" bindtap="goBooking" style="flex:1;">立即预约</button>
+  </view>
+</view>

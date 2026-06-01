@@ -1,0 +1,189 @@
+page {
+  --pri: #1A6B5A;
+  --pri-l: #E8F5F0;
+  --pri-ll: #C6F0E2;
+  --pri-50: #F0FAF6;
+  --pri-d: #145647;
+  --pri-400: #2D9B7A;
+  --t1: #1A1A1A;
+  --t2: #555555;
+  --t3: #999999;
+  --t4: #CCCCCC;
+  --tw: #FFFFFF;
+  --bg: #FFFFFF;
+  --bg2: #F5F5F5;
+  --bg3: #F0F0F0;
+  --bd: #F0F0F0;
+  --bd2: #E5E7EB;
+  --ok: #10B981;
+  --warn: #F59E0B;
+  --err: #EF4444;
+  --info: #3B82F6;
+  --r-s: 8px;
+  --r-m: 12px;
+  --r-l: 16px;
+  --r-xl: 20px;
+  --r-f: 9999px;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', 'PingFang SC', sans-serif;
+  color: var(--t1);
+  background: #eee;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+view, text, image, navigator, button, scroll-view, swiper, swiper-item, input, textarea {
+  box-sizing: border-box;
+}
+
+.page-container {
+  min-height: 100vh;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Common Nav Bar */
+.nav-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  box-sizing: content-box;
+  background: var(--bg);
+}
+.nav-bar-back {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-f);
+  border: 1px solid var(--bd);
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-bar-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--t1);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.nav-bar-right {
+  min-width: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.nav-bar-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-f);
+  border: 1px solid var(--bd);
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Icons */
+.icon {
+  display: inline-block;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+/* Utilities */
+.sec-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.sec-t {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--t1);
+  line-height: 1.2;
+}
+.sec-t-en {
+  font-size: 11px;
+  color: var(--t4);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 1px;
+}
+.sec-more {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 13px;
+  color: var(--t3);
+  margin-top: 6px;
+}
+
+/* Tags */
+.tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--r-f);
+}
+.tag-pri { background: var(--pri); color: #fff; }
+.tag-green { background: var(--pri-l); color: var(--pri); }
+.tag-blue { background: #DBEAFE; color: #2563EB; }
+.tag-orange { background: #FEF3C7; color: #D97706; }
+.tag-red { background: #FEE2E2; color: #DC2626; }
+.tag-gray { background: var(--bg2); color: var(--t3); }
+
+/* Buttons */
+.btn {
+  border: none;
+  border-radius: var(--r-f);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 600;
+  margin: 0;
+}
+.btn::after { border: none; }
+.btn-pri { background: var(--pri); color: #fff; padding: 12px 24px; font-size: 15px; }
+.btn-pri[disabled] { opacity: 0.4; }
+.btn-out { background: var(--bg); color: var(--t2); border: 1px solid var(--bd2); padding: 10px 20px; font-size: 14px; }
+.btn-sm { padding: 6px 14px; font-size: 12px; }
+.btn-block { width: 100%; }
+
+/* Input */
+.input-group { margin-bottom: 16px; }
+.input-label { font-size: 13px; font-weight: 500; color: var(--t2); margin-bottom: 6px; }
+.input-field {
+  width: 100%;
+  border: 1px solid var(--bd2);
+  border-radius: var(--r-m);
+  padding: 0 14px;
+  height: 44px;
+  line-height: 44px;
+  font-size: 15px;
+  background: var(--bg);
+}
+.textarea-field {
+  width: 100%;
+  border: 1px solid var(--bd2);
+  border-radius: var(--r-m);
+  padding: 12px 14px;
+  font-size: 15px;
+  background: var(--bg);
+  min-height: 80px;
+}

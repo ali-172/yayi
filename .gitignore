@@ -1,0 +1,36 @@
+# Dependencies
+**/node_modules/
+
+# Build outputs
+**/dist/
+**/build/
+**/unpackage/
+**/.hbuilderx/
+!worker/src/static/pdfjs/build/
+!worker/src/static/pdfjs/build/**
+
+# Environment and local config
+**/.env
+**/.env.*
+!**/.env.example
+**/project.private.config.json
+project.private.config.json
+
+# Secrets
+*.pem
+*.key
+~$*
+**/~$*
+
+# Runtime uploads and generated files
+backend/uploads/
+backend/bingli/output/
+backend/coze-plugin/.env
+
+# Large third-party SDK package not required for app source
+XJ-WIFIBOX sdk数据包/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+*.log

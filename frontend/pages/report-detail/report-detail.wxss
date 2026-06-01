@@ -1,0 +1,61 @@
+.report-status {
+  margin: 20px 20px 20px;
+  border-radius: var(--r-l);
+  padding: 20px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.report-status.good { background: linear-gradient(135deg, var(--pri), var(--pri-400)); }
+.report-status.warn { background: linear-gradient(135deg, #ff9f43, #ff7f50); }
+.report-status-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--r-f);
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.report-status-text { flex: 1; }
+.report-status-grade { font-size: 20px; font-weight: 700; }
+.report-status-date { font-size: 12px; opacity: 0.8; }
+
+.report-section {
+  padding: 0 20px;
+  margin-bottom: 20px;
+  background: var(--bg);
+}
+.report-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.report-grid-item {
+  text-align: center;
+  padding: 14px 8px;
+  border: 1px solid var(--bd);
+  border-radius: var(--r-m);
+}
+.report-grid-num {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--pri);
+}
+.report-grid-label {
+  font-size: 11px;
+  color: var(--t3);
+  margin-top: 2px;
+}
+.content-section-t {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.content-text {
+  font-size: 14px;
+  color: var(--t2);
+  line-height: 1.8;
+}
